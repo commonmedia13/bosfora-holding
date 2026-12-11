@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://commonmedia13.github.io/bosfora-holding/sitemap.xml

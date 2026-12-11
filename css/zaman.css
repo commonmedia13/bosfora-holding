@@ -1,0 +1,95 @@
+/* Zaman çizelgesi — 10_Harita_ve_Zaman_Cizelgesi'nden AYNEN taşındı (zaman_tasi.py ile üretilir, elle düzenleme) */
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(../assets/zaman/2c38b1a489.woff) format('woff')}@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(../assets/zaman/f19a24a1fe.woff) format('woff')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(../assets/zaman/0147581802.woff) format('woff')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../assets/zaman/45559d5b8f.woff) format('woff')}@font-face{font-family:'Cinzel';font-weight:500;font-display:swap;src:url(../assets/zaman/a7a6b384f6.woff) format('woff')}@font-face{font-family:'Cinzel';font-weight:600;font-display:swap;src:url(../assets/zaman/f9c7557abb.woff) format('woff')}
+#zaman,.zaman-kapanis{
+  --navy:#04162A; --gold:#A9834F; --beige:#A9834F; --cream:#F3EEE6; --line:#E3DCD0; --ink:#16202D; --mute:#5C6877;
+  --serif:'Cinzel','Times New Roman',serif; --sans:'Barlow',Arial,sans-serif; --cond:'Barlow Condensed','Barlow',sans-serif;
+}
+#zaman *{box-sizing:border-box;margin:0;padding:0}
+#zaman{font-family:var(--sans);color:var(--ink);line-height:1.45}
+.zaman-kapanis{background:#fff;padding:16px 0;font:12px/1.5 var(--sans);color:var(--mute)}
+.zaman-kapanis .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+/* ---------- ZAMAN ÇİZELGESİ (kaydırmayla sahne sahne) ---------- */
+#zaman{position:relative;height:calc(10 * 100vh);background:var(--navy)}
+#zaman .sabit{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--navy);color:#fff}
+#zaman .bant{position:absolute;z-index:6;inset:0 0 auto 0;height:44px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);font:500 11px/1 var(--serif);letter-spacing:.3em;color:#A9834F}
+#zaman .bant::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--gold)}
+#zaman .sahne{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+#zaman .sahne.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+#zaman .fon{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(var(--doy,.58)) brightness(var(--par,.9));transform:scale(1.09);transition:transform 7s cubic-bezier(.15,.6,.3,1)}
+#zaman .sahne.on .fon{transform:scale(1)}
+#zaman .pus{position:absolute;inset:0;opacity:var(--pus,1);background:linear-gradient(90deg,rgba(4,22,42,.93) 0%,rgba(4,22,42,.72) 38%,rgba(4,22,42,.3) 72%,rgba(4,22,42,.22) 100%),linear-gradient(180deg,rgba(4,22,42,.1) 50%,rgba(4,22,42,.95) 100%)}
+#zaman .yilk{display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,26px)}
+#zaman .hayal{display:flex;flex-direction:column;gap:.34em;font:500 clamp(18px,min(2vw,3.4vh),30px)/1 var(--serif);color:#fff;padding-top:.5em}
+#zaman .hayal span{opacity:0;transform:translateY(-14px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+#zaman .sahne.on .hayal span{transform:none}
+#zaman .sahne.on .hayal span:nth-child(1){opacity:.42;transition-delay:.25s}
+#zaman .sahne.on .hayal span:nth-child(2){opacity:.27;transition-delay:.33s}
+#zaman .sahne.on .hayal span:nth-child(3){opacity:.16;transition-delay:.41s}
+#zaman .sahne.on .hayal span:nth-child(4){opacity:.08;transition-delay:.49s}
+#zaman .ic{position:absolute;inset:44px 0 112px 0;max-width:1340px;margin:0 auto;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:40px}
+#zaman .sol{flex:1;min-width:0}
+#zaman .yil{font:500 clamp(96px,min(15vw,26vh),210px)/.95 var(--serif);color:#fff;letter-spacing:-.01em;opacity:0;transform:translateY(24px);transition:opacity .8s .1s,transform .9s .1s cubic-bezier(.2,.7,.2,1)}
+#zaman .cizgi{height:3px;width:0;background:var(--beige);margin:clamp(12px,2.4vh,24px) 0;transition:width .9s .35s cubic-bezier(.2,.7,.2,1)}
+#zaman h3{font:600 clamp(32px,min(4.2vw,6.4vh),58px)/1.06 var(--cond);color:#fff;opacity:0;transform:translateY(18px);transition:opacity .7s .35s,transform .8s .35s cubic-bezier(.2,.7,.2,1)}
+#zaman h3 span{color:var(--beige);display:block}
+#zaman .sahne.on .yil,#zaman .sahne.on h3{opacity:1;transform:none}
+#zaman .sahne.on .cizgi{width:96px}
+#zaman .kartlar{display:grid;gap:12px;width:360px;flex:none}
+#zaman .kartlar.cift{grid-template-columns:1fr 1fr;width:min(620px,52vw)}
+#zaman .pk{background:#fff;color:var(--ink);border-top:3px solid var(--gold);padding:clamp(10px,1.6vh,16px) 16px clamp(10px,1.6vh,15px);box-shadow:0 10px 26px rgba(4,22,42,.3);opacity:0;transform:translateX(26px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.45s + var(--g) * .09s)}
+#zaman .sahne.on .pk{opacity:1;transform:none}
+#zaman .pk em{display:block;font:500 9.5px/1.25 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-style:normal}
+#zaman .pk b{display:block;font:600 22px/1.08 var(--cond);color:var(--navy);margin-top:5px}
+#zaman .pk .alt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;font-size:13.5px;color:var(--mute)}
+#zaman .pk .mw{font:500 21px/1 var(--serif);color:var(--gold);white-space:nowrap}
+#zaman .pk small{font:500 11px var(--sans);color:var(--ink);margin-left:3px}
+#zaman .ray{position:absolute;z-index:5;left:0;right:0;bottom:0;height:112px;display:flex;align-items:center;gap:clamp(24px,5vw,72px);max-width:1340px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+#zaman .hat{position:relative;flex:1;height:2px;background:rgba(230,202,173,.32);margin:0 20px 18px}
+#zaman .hat .dol{position:absolute;left:0;top:0;height:100%;width:0;background:var(--beige);transition:width .9s cubic-bezier(.3,.6,.2,1)}
+#zaman .dg{position:absolute;top:50%;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:#A9834F;width:44px;height:44px;display:grid;place-items:center}
+#zaman .dg:focus-visible{outline:2px solid var(--beige);outline-offset:2px}
+#zaman .dg i{width:14px;height:14px;border-radius:50%;background:var(--navy);border:2px solid var(--beige);transition:.3s}
+#zaman .dg span{position:absolute;top:34px;font:500 13px/1 var(--serif);color:#C7CDD4;transition:color .3s}
+#zaman .dg.gec i{background:var(--beige)}
+#zaman .dg.on i{background:var(--beige);box-shadow:0 0 0 5px rgba(230,202,173,.28);transform:scale(1.2)}
+#zaman .dg.on span{color:#fff}
+#zaman .sayac{flex:none;border-left:2px solid var(--beige);padding-left:14px;min-width:172px}
+#zaman .sayac b{display:block;font:500 clamp(30px,3vw,42px)/1 var(--serif);color:#fff;white-space:nowrap}
+#zaman .sayac small{font:500 14px var(--sans);color:#A9834F;margin-left:5px}
+#zaman .sayac span{display:block;margin-top:6px;font:500 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#C7CDD4}
+#zaman .pk.logo{background:none;border:0;box-shadow:none;padding:0;display:grid;place-items:center;position:relative;isolation:isolate}
+#zaman .pk.logo::before{content:"";position:absolute;inset:-120px -170px;background:radial-gradient(closest-side,rgba(3,22,42,.86) 0%,rgba(3,22,42,.72) 45%,rgba(3,22,42,0));z-index:-1;pointer-events:none}
+#zaman .pk.logo img{width:clamp(260px,26vw,420px);max-width:100%;height:auto;display:block}
+#zaman .dg.hedefd i{background:var(--gold);border-color:var(--gold)}
+#zaman .dg.hedefd span{color:#fff;letter-spacing:.14em}
+#zaman .kartlar:empty{display:none}
+#zaman .kapanis{background:#fff;padding:16px 0;font-size:12px;color:var(--mute)}
+
+@media (max-width:1040px),(max-height:560px){
+  #zaman .iller{grid-template-columns:1fr 1fr}
+  #zaman .sahne,#zaman .sahne *{transition:none!important}
+  #zaman{height:auto}
+  #zaman .sabit{position:static;height:auto;overflow:visible}
+  #zaman .ray{display:none}
+  #zaman .sahne{position:relative;inset:auto;opacity:1;visibility:visible;min-height:0;padding:0 0 26px;background:var(--navy)}
+  #zaman .fon{position:absolute;inset:0 0 auto 0;height:70vw;max-height:520px;transform:none}
+  #zaman .pus{inset:0 0 auto 0;height:70vw;max-height:520px;background:linear-gradient(180deg,rgba(4,22,42,.3) 0%,var(--navy) 100%)}
+  #zaman .ic{position:relative;inset:auto;display:block;padding-top:calc(44px + 18vw)}
+  #zaman .sahne:not(:first-of-type) .ic{padding-top:18vw}
+  #zaman .hayal{display:none}
+  #zaman .fon,#zaman .sahne.on .fon{filter:saturate(.72)}
+  #zaman .yil{font-size:clamp(76px,20vw,150px);opacity:1;transform:none}
+  #zaman .cizgi{width:80px}
+  #zaman h3{opacity:1;transform:none;margin-bottom:22px}
+  #zaman .kartlar,#zaman .kartlar.cift{width:100%}
+  #zaman .pk{opacity:1;transform:none}
+}
+@media (max-width:640px){
+  #zaman .iller{grid-template-columns:1fr}
+  #zaman .kartlar.cift{grid-template-columns:1fr}
+  #zaman .statlar{flex-wrap:wrap}
+  #zaman .pin .ad{font-size:34px}
+  #zaman .pin .gc{display:none}
+  #zaman .pin .no{font-size:24px;}
+}
+@media (prefers-reduced-motion:reduce){#zaman *{transition:none!important}#zaman .fon{transform:none!important}}
